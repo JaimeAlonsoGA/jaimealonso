@@ -4,6 +4,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { LuArrowUpRight, LuChevronLeft, LuChevronRight, LuX } from "react-icons/lu";
 import { linkIcon } from "./link-icon";
 import { MediaFill } from "./media-fill";
+import { PromoVideo, isVideoFile } from "./promo-video";
 import { ScreenFrame } from "./screen-frame";
 import { gradients } from "./ui/palette";
 import { iconFor, readableColor } from "./tech-icons";
@@ -64,7 +65,7 @@ export function ProjectTile({
           aria-hidden={!expanded}
           {...{ inert: !expanded || undefined }}
         >
-          <Expanded project={project} onClose={onClose} />
+          <Expanded project={project} onClose={onClose} active={expanded} />
         </div>
       ) : null}
       {!expanded || fading ? (
@@ -364,13 +365,13 @@ function StackCover({ stack, large = false }: { stack: Tech[]; large?: boolean }
   );
 }
 
-function Expanded({ project, onClose }: { project: TileProject; onClose: () => void }) {
+function Expanded({ project, onClose, active }: { project: TileProject; onClose: () => void; active: boolean }) {
   return (
     <article
       aria-label={project.title}
       className="relative flex h-full flex-col overflow-hidden rounded-3xl border border-white/30 bg-zinc-950 shadow-2xl shadow-black/60 sm:flex-row"
     >
-      <Viewer project={project} />
+      <Viewer project={project} active={active} />
 
       {/* Details keep their full size; the viewer takes whatever is left */}
       <div className="flex shrink-0 flex-col p-5 sm:w-[300px] sm:overflow-y-auto sm:p-6 lg:w-[380px] lg:p-7">
@@ -425,8 +426,8 @@ function Expanded({ project, onClose }: { project: TileProject; onClose: () => v
   );
 }
 
-/** Horizontal, snap-scrolling strip of every image, then the video if there is one. */
-function Viewer({ project }: { project: TileProject }) {
+/** Horizontal, snap-scrolling strip: our promo video first, then every image, then an embedded video. */
+function Viewer({ project, active }: { project: TileProject; active: boolean }) {
   const strip = useRef<HTMLDivElement>(null);
   const [atStart, setAtStart] = useState(true);
   const [atEnd, setAtEnd] = useState(false);
@@ -450,6 +451,18 @@ function Viewer({ project }: { project: TileProject }) {
         data-morph="viewer"
         className="scrollbar-hide flex h-full snap-x snap-mandatory gap-3 overflow-x-auto p-3 sm:p-4"
       >
+        {project.video && isVideoFile(project.video) ? (
+          // A size container: the 16:9 video fits both the width and the height of the viewer
+          <div className="flex h-full w-full shrink-0 snap-center items-center justify-center [container-type:size]">
+            <div
+              data-frame
+              className="aspect-video overflow-hidden rounded-2xl bg-zinc-900 shadow-2xl shadow-black/70 ring-1 ring-white/15"
+              style={{ width: "min(100cqw, calc(100cqh * 16 / 9))" }}
+            >
+              <PromoVideo src={project.video} title={project.title} active={active} />
+            </div>
+          </div>
+        ) : null}
         {project.images.map((src, index) => {
           const ratio = project.ratios[src];
           const alt = `${project.title}, image ${index + 1}`;
@@ -476,7 +489,7 @@ function Viewer({ project }: { project: TileProject }) {
             </div>
           );
         })}
-        {project.video ? (
+        {project.video && !isVideoFile(project.video) ? (
           <div className="relative h-full w-full shrink-0 snap-center overflow-hidden rounded-2xl bg-zinc-900">
             <iframe
               src={project.video}

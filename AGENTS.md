@@ -16,6 +16,7 @@ Los archivos de `content/` y `public/` son el portfolio. La web y la API los lee
 | Orden y cuántos salen en "Featured work" (`/contact`) | `content/index.json` (`projectIds`, `lead`) |
 | Catálogo de tecnologías | `content/techs.json` |
 | Imágenes | `public/images/` |
+| Vídeos promo (y su fuente HyperFrames) | `public/videos/<id>/`, `video/` |
 | Resumen PDF de una página (el botón Download) | `public/jaime_alonso_resume.pdf` |
 | Forma de esos datos | `lib/content/schema.ts` |
 
@@ -45,9 +46,11 @@ La frase de la home es `site.heroTagline`. Jaime eligió su frase original a pro
 
 Los grupos de `skills` son los badges de la home. Los iconos y colores de cada skill están en `components/skill-icons.tsx` (Simple Icons y Lucide vía react-icons); un skill sin icono sale solo con el texto.
 
-El id de un proyecto es el nombre del archivo: `content/projects/sona.json` es `sona`. El orden de `projectIds` es el orden de importancia. `lead` dice cuántos de los primeros publicados salen como "Featured work" en `/contact`. Hoy es 4.
+El id de un proyecto es el nombre del archivo: `content/projects/sona.json` es `sona`. El orden de `projectIds` es el orden de importancia. `lead` dice cuántos de los primeros publicados salen como "Featured work" en `/contact`. Hoy es 5: Antopic, Sona, grasshopper, Magic Envelope y Quickeys, en ese orden.
 
 Un proyecto es una frase (`summary`), su tipo (`kind`: "App", "Web", "Tool", "Plugin", "CLI" o "Hardware"), su año (`year`, opcional: si no se sabe, no se pone), el stack, los enlaces y las imágenes. No hay página de detalle: al pulsar un proyecto se abre dentro de la rejilla (ancho completo, visor de imágenes y vídeo, stack y enlaces), y la URL pasa a `/projects/<id>`; esa URL, al cargarse, pinta la misma rejilla con el proyecto abierto. Projects y Stack comparten los filtros por `kind` (`components/kind-filter.tsx`), y `?kind=` viaja entre las dos. `/projects` es una rejilla bento: los `lead` primeros van grandes y `kind` da los filtros (`?kind=` en la URL). La primera imagen decide cómo se pinta: vertical = capturas de móvil en fila, horizontal = portada a sangre. El stack no es un enum: cada valor es un `id` de `content/techs.json`. Las tecnologías salen siempre en el mismo orden: por categoría (`lib/content/stack-order.ts`) y, dentro de cada una, en el orden de `techs.json`; `readPortfolio` lo aplica, así que da igual cómo lo liste el archivo. En las tarjetas, lo que no cabe se resume en "+N". Las imágenes se suben como WebP, máximo 1920 px; las capturas de pantalla completa se pintan dentro de una ventana (`components/screen-frame.tsx`) y las de móvil ya traen su marco.
+
+Vídeos promo: `media.video` es `/videos/<id>/promo.mp4` (o, para otros proyectos, una URL de YouTube embed). Junto al MP4 van `promo.webm` y `poster.webp`; `components/promo-video.tsx` los deduce de esa ruta. El vídeo es la primera diapositiva del visor y solo se descarga y se reproduce (muted, en bucle) con el proyecto abierto; con `prefers-reduced-motion` se ve el póster. La fuente está en `video/`: `video/projects.json` (frase, colores y planos de cada vídeo), `video/build.mjs` escribe un proyecto HyperFrames por vídeo (`video/<id>/index.html` y `assets/`), y `video/render-all.sh [id ...]` lo renderiza con HyperFrames (`~/code/hyperframes`, o `HYPERFRAMES_CLI`) y deja en `public/videos/<id>/` el MP4 H.264, el WebM y el póster, cada uno por debajo de 3 MB. Cada vídeo dura menos de 30 s y su último plano es el primero, así que el bucle no salta. `npm run test:e2e` (Playwright) comprueba orden, carga, reproducción y bucle; `E2E_BASE_URL=https://jaimealonso.dev npm run test:e2e` lo pasa contra producción.
 
 `/cv` es el CV para leer. El botón Download de esa página, y `GET /jaime_alonso_resume.pdf`, sirven `public/jaime_alonso_resume.pdf`: el resumen de una página para RRHH. No lo generes otra vez; si Jaime trae un PDF nuevo, sustituye ese archivo. `/cv.txt` es el mismo CV en texto. `/llms.txt` (formato llmstxt.org) es la puerta para agentes externos: quién es Jaime en dos líneas y enlaces absolutos a CV, el PDF, contacto, stack y cada proyecto. Todo sale de estos archivos.
 

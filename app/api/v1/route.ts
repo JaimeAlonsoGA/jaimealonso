@@ -33,7 +33,7 @@ const index = {
     status: "published | draft | archived",
     stack: ["technology ids from /api/v1/techs"],
     links: [{ label: "GitHub | Website | Play Store | App Store", url: "https://…" }],
-    media: { images: ["/images/uploads/… paths from /api/v1/media; the first one is the cover"], video: "YouTube embed URL or null" },
+    media: { images: ["/images/uploads/… paths from /api/v1/media; the first one is the cover"], video: "/videos/<id>/promo.mp4 (with promo.webm and poster.webp beside it), a YouTube embed URL, or null" },
   },
   rules: "The full content contract is AGENTS.md in the repo: tone, what goes in a stack, image rules.",
 };

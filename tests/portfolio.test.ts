@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdtemp, cp, rm, readFile } from "node:fs/promises";
+import { mkdtemp, cp, rm, readFile, stat } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import test from "node:test";
@@ -37,6 +37,23 @@ test("shipped content matches the schema and stays published", async () => {
   assert.equal(sona.body, undefined);
   assert.equal(sona.topics, undefined);
   assert.ok(techs.some((tech) => tech.id === "react"));
+});
+
+test("the featured projects lead, in order, each with a small looping promo video", async () => {
+  process.env.CONTENT_ROOT = repoContent;
+  const portfolio = await readPortfolio();
+  const featured = ["antopic", "sona", "grasshopper", "magic-envelope", "quickeys"];
+  assert.equal(portfolio.lead, 5);
+  const published = publishedProjects(portfolio);
+  assert.deepEqual(published.slice(0, featured.length).map((project) => project.id), featured);
+  const publicDir = path.join(import.meta.dirname, "..", "public");
+  for (const project of published.slice(0, featured.length)) {
+    assert.equal(project.media.video, `/videos/${project.id}/promo.mp4`);
+    for (const file of ["promo.mp4", "promo.webm", "poster.webp"]) {
+      const { size } = await stat(path.join(publicDir, "videos", project.id, file));
+      assert.ok(size > 0 && size < 3 * 1024 * 1024, `${project.id}/${file} is ${size} bytes`);
+    }
+  }
 });
 
 test("agents can create, archive, and reorder without touching other projects", async () => {
