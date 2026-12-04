@@ -1,7 +1,7 @@
 {
   "id": "sona",
   "title": "Sona",
-  "summary": "AI generative audio VST plugin and desktop app, run on a subscription-based SaaS model. It integrates audio LLMs from different providers and combines them in a high-level interface for a curated user experience. Under Sona, there is a complete suite of observability software to track production usage and direct efforts.",
+  "summary": "AI audio plugin (VST3, AU) and desktop app for producers and sound designers: describe a sound and drag it into your DAW. Music, sound effects and voice from text, plus replace, extend, stems and clean-up for your own audio, every file named for you (UCS, BPM and key). The JUCE plugin hosts the same Next.js app that serves the site, a public API and an MCP server.",
   "kind": "Plugin",
   "year": 2025,
   "status": "published",
@@ -12,32 +12,34 @@
     "nextjs",
     "tailwindcss",
     "tanstack",
-    "node",
+    "threejs",
     "rest-api",
     "postgresql",
+    "supabase",
     "stripe",
-    "docker",
+    "vercel",
     "github-actions",
-    "openai",
-    "replicate",
+    "mcp",
+    "fal-ai",
+    "llm",
     "juce"
   ],
   "links": [
     {
-      "label": "GitHub",
-      "url": "https://github.com/JaimeAlonsoGA/sona-old"
-    },
-    {
       "label": "Website",
       "url": "https://sona.audio"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/JaimeAlonsoGA/sona"
     }
   ],
   "media": {
     "images": [
-      "/images/sona/frame1.webp",
-      "/images/sona/frame2.webp",
-      "/images/sona/frame3.webp",
-      "/images/sona/frame4.webp"
+      "/images/sona/plugin.webp",
+      "/images/sona/site.webp",
+      "/images/sona/categories.webp",
+      "/images/sona/developers.webp"
     ],
     "video": null
   }

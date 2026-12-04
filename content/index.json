@@ -1,11 +1,12 @@
 {
-  "updatedAt": "2026-10-28T09:54:09.885Z",
+  "updatedAt": "2026-12-04T17:37:34.539Z",
   "lead": 4,
   "projectIds": [
     "grasshopper",
     "sona",
     "palantir",
     "compi",
+    "antopic",
     "simic",
     "magic-envelope",
     "quickeys",

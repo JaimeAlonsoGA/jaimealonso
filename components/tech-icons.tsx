@@ -6,9 +6,11 @@ import { RiOpenaiFill, RiTailwindCssFill } from "react-icons/ri";
 import {
   SiArduino,
   SiCapacitor,
+  SiCloudflarepages,
   SiCplusplus,
   SiDocker,
   SiEspressif,
+  SiFlydotio,
   SiGithubactions,
   SiGnome,
   SiGnubash,
@@ -22,14 +24,21 @@ import {
   SiSqlite,
   SiReact,
   SiReplicate,
+  SiRust,
   SiShopify,
   SiPlatformio,
   SiPostgresql,
   SiTanstack,
   SiStripe,
+  SiSupabase,
+  SiTauri,
+  SiThreedotjs,
   SiTypescript,
+  SiVercel,
+  SiVite,
   SiWagmi,
   SiWeb3Dotjs,
+  SiWebassembly,
 } from "react-icons/si";
 import { TbBrandReactNative } from "react-icons/tb";
 
@@ -68,6 +77,15 @@ const icons: Record<string, IconType> = {
   wagmi: SiWagmi,
   "c++": SiCplusplus,
   node: SiNodedotjs,
+  rust: SiRust,
+  webassembly: SiWebassembly,
+  vite: SiVite,
+  threejs: SiThreedotjs,
+  supabase: SiSupabase,
+  vercel: SiVercel,
+  cloudflare: SiCloudflarepages,
+  "fly-io": SiFlydotio,
+  tauri: SiTauri,
 };
 
 export function iconFor(id: string): IconType | null {

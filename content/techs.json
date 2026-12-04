@@ -232,5 +232,77 @@
     "name": "Wagmi",
     "color": "#FF4154",
     "category": "Web3"
+  },
+  {
+    "id": "rust",
+    "name": "Rust",
+    "color": "#DEA584",
+    "category": "Languages"
+  },
+  {
+    "id": "webassembly",
+    "name": "WebAssembly",
+    "color": "#654FF0",
+    "category": "Frontend"
+  },
+  {
+    "id": "pixijs",
+    "name": "PixiJS",
+    "color": "#E91E63",
+    "category": "Frontend"
+  },
+  {
+    "id": "vite",
+    "name": "Vite",
+    "color": "#646CFF",
+    "category": "Frontend"
+  },
+  {
+    "id": "threejs",
+    "name": "Three.js",
+    "color": "#FFFFFF",
+    "category": "Frontend"
+  },
+  {
+    "id": "websockets",
+    "name": "WebSockets",
+    "color": "#22D3EE",
+    "category": "Backend & data"
+  },
+  {
+    "id": "supabase",
+    "name": "Supabase",
+    "color": "#3ECF8E",
+    "category": "Backend & data"
+  },
+  {
+    "id": "vercel",
+    "name": "Vercel",
+    "color": "#FFFFFF",
+    "category": "Cloud & DevOps"
+  },
+  {
+    "id": "cloudflare",
+    "name": "Cloudflare Pages",
+    "color": "#F38020",
+    "category": "Cloud & DevOps"
+  },
+  {
+    "id": "fly-io",
+    "name": "Fly.io",
+    "color": "#8B5CF6",
+    "category": "Cloud & DevOps"
+  },
+  {
+    "id": "fal-ai",
+    "name": "fal.ai",
+    "color": "#FFFFFF",
+    "category": "AI"
+  },
+  {
+    "id": "tauri",
+    "name": "Tauri",
+    "color": "#FFC131",
+    "category": "Desktop & audio"
   }
 ]

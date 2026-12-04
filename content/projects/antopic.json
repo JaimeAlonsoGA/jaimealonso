@@ -1,0 +1,35 @@
+{
+  "id": "antopic",
+  "title": "Antopic",
+  "summary": "Ant colony strategy game: you come in, decide, and leave. Play solo against the AI or with 2 to 4 people online or on your network, in the browser or in a desktop app that works offline. One deterministic Rust simulation, compiled to WebAssembly, runs on every machine, so only orders travel.",
+  "kind": "App",
+  "year": 2026,
+  "status": "published",
+  "stack": [
+    "rust",
+    "typescript",
+    "webassembly",
+    "pixijs",
+    "vite",
+    "websockets",
+    "cloudflare",
+    "fly-io",
+    "docker",
+    "github-actions",
+    "tauri"
+  ],
+  "links": [
+    {
+      "label": "Website",
+      "url": "https://antopic.pages.dev"
+    }
+  ],
+  "media": {
+    "images": [
+      "/images/antopic/menu.webp",
+      "/images/antopic/match.webp",
+      "/images/antopic/brand.webp"
+    ],
+    "video": null
+  }
+}
