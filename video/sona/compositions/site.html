@@ -1,0 +1,42 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #st-cam {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      transform-origin: 0 0;
+    }
+    #st-video {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      object-fit: cover;
+    }
+  </style>
+  <div id="root" data-composition-id="site" data-width="1920" data-height="1080">
+    <div id="st-cam">
+      <video id="st-video" class="clip" src="assets/site-hero.mp4" data-start="0" data-duration="1.7" data-track-index="1" muted playsinline></video>
+    </div>
+  </div>
+  <script>
+    (function () {
+      // Real capture of sona.audio's hero: the lens cycles through the real models.
+      const cam = (s, fx, fy, cx, cy) => ({ scale: s, x: cx - fx * s, y: cy - fy * s });
+      const tl = gsap.timeline({ paused: true });
+      // Lands from the plugin's lens onto the site's lens (958, 275), then settles on the hero.
+      tl.fromTo("#st-cam", { ...cam(3.4, 958, 275, 1166, 141), filter: "blur(10px)" }, { ...cam(1.12, 960, 470, 960, 520), filter: "blur(0px)", duration: 0.7, ease: "expo.out" }, 0);
+      tl.to("#st-cam", { ...cam(1.2, 960, 470, 960, 520), duration: 0.75, ease: "none" }, 0.7);
+      tl.to("#st-cam", { ...cam(1.32, 960, 470, 960, 520), opacity: 0, filter: "blur(12px)", duration: 0.25, ease: "power2.in" }, 1.45);
+      window.__timelines["site"] = tl;
+    })();
+  </script>
+</template>

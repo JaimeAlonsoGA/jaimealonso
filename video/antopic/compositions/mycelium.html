@@ -1,0 +1,105 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Cifras";
+      src: url("assets/fonts/BarlowCondensed-SemiBold.ttf");
+      font-weight: 600;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #0d0c0b;
+      font-family: "Cifras", sans-serif;
+      font-weight: 600;
+    }
+    #y-cam {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+    }
+    #y-vid {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+    }
+    #y-flash {
+      position: absolute;
+      inset: 0;
+      background: #fff1c2;
+    }
+    #y-tag {
+      position: absolute;
+      left: 0;
+      top: 0;
+      padding: 6px 16px 8px;
+      background: rgba(20, 18, 16, 0.9);
+      border: 1px solid #8fe06a;
+      color: #8fe06a;
+      font-size: 34px;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+    }
+    .cap {
+      position: absolute;
+      padding: 20px 34px 26px;
+      background: rgba(20, 18, 16, 0.92);
+      border: 1px solid #d8cfbf;
+      box-shadow: 0 0 0 1px #0d0c0b, 0 10px 30px rgba(0, 0, 0, 0.5);
+      color: #efe8dc;
+      white-space: nowrap;
+    }
+    .cap .k {
+      font-size: 30px;
+      letter-spacing: 0.14em;
+      color: #a59c8e;
+      text-transform: uppercase;
+    }
+    .cap .h {
+      font-size: 92px;
+      line-height: 1;
+      margin-top: 6px;
+    }
+    .cap .h b {
+      color: #8fe06a;
+      font-weight: 600;
+    }
+    .w {
+      display: inline-block;
+    }
+    #y-cap {
+      right: 64px;
+      bottom: 64px;
+    }
+  </style>
+  <div id="root" data-composition-id="mycelium" data-width="1920" data-height="1080">
+    <div id="y-cam">
+      <video id="y-vid" class="clip" data-start="0" data-duration="2" data-track-index="0" muted playsinline src="assets/mycelium.mp4"></video>
+    </div>
+    <div id="y-tag">Mycelium net</div>
+    <div id="y-cap" class="cap">
+      <div class="k">Mushrooms, fungus growers, power</div>
+      <div class="h"><span class="w">Fight</span> <span class="w">for</span> <span class="w">the</span> <span class="w"><b>mycelium.</b></span></div>
+    </div>
+    <div id="y-flash"></div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#y-flash", { opacity: 0.75 }, { opacity: 0, duration: 0.3, ease: "power2.out" }, 0);
+      // push toward the mushroom hub where the threads meet (about 1050,470 in the capture)
+      tl.fromTo("#y-cam", { scale: 1.08, x: -40, y: -20, transformOrigin: "0 0" }, { scale: 1.45, x: -470, y: -190, duration: 1.9, ease: "power2.inOut" }, 0);
+      tl.fromTo("#y-tag", { opacity: 0, x: 640, y: 300 }, { opacity: 1, x: 610, y: 290, duration: 0.3, ease: "expo.out" }, 0.55);
+      tl.fromTo("#y-cap", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 0.3);
+      tl.fromTo("#y-cap .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, stagger: 0.08, ease: "power2.out" }, 0.38);
+      // blur swap into the catalog
+      tl.to("#y-cap, #y-tag", { opacity: 0, filter: "blur(8px)", duration: 0.15, ease: "power2.in" }, 1.72);
+      tl.to("#y-cam", { opacity: 0.35, filter: "blur(10px)", duration: 0.18, ease: "power2.in" }, 1.8);
+      window.__timelines["mycelium"] = tl;
+    })();
+  </script>
+</template>

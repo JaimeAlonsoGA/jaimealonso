@@ -1,0 +1,94 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Cifras";
+      src: url("assets/fonts/BarlowCondensed-SemiBold.ttf");
+      font-weight: 600;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #0d0c0b;
+      font-family: "Cifras", sans-serif;
+      font-weight: 600;
+    }
+    #b-cam {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+    }
+    #b-vid {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+    }
+    #b-flash {
+      position: absolute;
+      inset: 0;
+      background: #fff1c2;
+      opacity: 0;
+    }
+    .cap {
+      position: absolute;
+      padding: 20px 34px 26px;
+      background: rgba(20, 18, 16, 0.92);
+      border: 1px solid #d8cfbf;
+      box-shadow: 0 0 0 1px #0d0c0b, 0 10px 30px rgba(0, 0, 0, 0.5);
+      color: #efe8dc;
+      white-space: nowrap;
+    }
+    .cap .k {
+      font-size: 30px;
+      letter-spacing: 0.14em;
+      color: #a59c8e;
+      text-transform: uppercase;
+    }
+    .cap .h {
+      font-size: 88px;
+      line-height: 1;
+      margin-top: 6px;
+    }
+    .cap .h b {
+      color: #ff5a48;
+      font-weight: 600;
+    }
+    .w {
+      display: inline-block;
+    }
+    #b-cap {
+      left: 64px;
+      bottom: 64px;
+    }
+  </style>
+  <div id="root" data-composition-id="battle" data-width="1920" data-height="1080">
+    <div id="b-cam">
+      <video id="b-vid" class="clip" data-start="0" data-duration="2.8" data-track-index="0" muted playsinline src="assets/battle.mp4"></video>
+    </div>
+    <div id="b-cap" class="cap">
+      <div class="k">Every ant fights in the simulation</div>
+      <div class="h"><span class="w">Wipe</span> <span class="w">out</span> <span class="w">other</span> <span class="w"><b>colonies.</b></span></div>
+    </div>
+    <div id="b-flash"></div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      // arrives out of the dip: slightly large, settles
+      tl.fromTo("#b-cam", { scale: 1.22, x: 0, y: 0, filter: "blur(10px)", transformOrigin: "0 0" }, { scale: 1.12, x: -96, y: -64, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 0);
+      // the camera leans into the front line as the explosives go off
+      tl.to("#b-cam", { scale: 1.5, x: -470, y: -250, duration: 0.6, ease: "power2.inOut" }, 1.05);
+      tl.fromTo("#b-cap", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 0.4);
+      tl.fromTo("#b-cap .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, stagger: 0.08, ease: "power2.out" }, 0.48);
+      tl.to("#b-cap", { opacity: 0, filter: "blur(8px)", duration: 0.15, ease: "power2.in" }, 2.35);
+      // a bright flash carries the cut into the mycelium
+      tl.to("#b-cam", { scale: 1.75, x: -640, y: -360, duration: 0.3, ease: "power3.in" }, 2.5);
+      tl.fromTo("#b-flash", { opacity: 0 }, { opacity: 0.75, duration: 0.2, ease: "power2.in" }, 2.6);
+      window.__timelines["battle"] = tl;
+    })();
+  </script>
+</template>

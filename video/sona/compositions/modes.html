@@ -1,0 +1,137 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Montserrat Alternates";
+      src: url("assets/fonts/montserrat-alternates-500.woff2") format("woff2");
+      font-weight: 500;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #md-all,
+    #md-inner,
+    #md-zoom {
+      position: absolute;
+      inset: 0;
+    }
+    #md-zoom {
+      transform-origin: 1166px 141px;
+    }
+    #md-stage {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 2200px;
+      height: 1400px;
+      transform-origin: 0 0;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 50px 120px rgba(0, 0, 0, 0.55);
+    }
+    #md-stage img {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 2200px;
+      height: 1400px;
+    }
+    #md-i1,
+    #md-i2,
+    #md-i3,
+    #md-i4 {
+      opacity: 0;
+    }
+    #md-playhead {
+      position: absolute;
+      left: 204px;
+      top: 296px;
+      width: 4px;
+      height: 146px;
+      border-radius: 2px;
+      background: #e8590c;
+    }
+    #md-words {
+      position: absolute;
+      left: 84px;
+      top: 300px;
+      font-family: "Montserrat Alternates", sans-serif;
+      font-weight: 500;
+      font-size: 72px;
+      line-height: 112px;
+      color: #4d4945;
+      white-space: nowrap;
+    }
+    #md-words div {
+      transform-origin: 0% 50%;
+    }
+    #md-cursor {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 52px;
+      height: 74px;
+      opacity: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="modes" data-width="1920" data-height="1080">
+    <div id="md-all" class="clip" data-start="0" data-duration="3.8" data-layout-allow-overflow data-layout-allow-overlap>
+      <div id="md-inner">
+        <div id="md-zoom">
+          <div id="md-stage">
+            <img id="md-i0" src="assets/studio-sfx.jpg" alt="Sound Effects" />
+            <img id="md-i1" src="assets/studio-music.jpg" alt="Music, ACE-Step" />
+            <img id="md-i2" src="assets/studio-replace.jpg" alt="Remix and Edit, Stable Audio 3 Replace" />
+            <img id="md-i3" src="assets/studio-stems.jpg" alt="Remix and Edit, Demucs Stems" />
+            <img id="md-i4" src="assets/studio-voice.jpg" alt="Voice, ElevenLabs v4" />
+            <div id="md-playhead"></div>
+          </div>
+          <div id="md-words">
+            <div id="md-w1">Music</div>
+            <div id="md-w2">Replace</div>
+            <div id="md-w3">Stems</div>
+            <div id="md-w4">Voice</div>
+          </div>
+        </div>
+        <svg id="md-cursor" viewBox="0 0 19 27" xmlns="http://www.w3.org/2000/svg">
+          <path d="M1.5 1.5 L1.5 21.5 L6.4 16.9 L9.6 24.6 L13.2 23.1 L10 15.6 L16.8 15.6 Z" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" />
+        </svg>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const S = 0.66, OX = 440, OY = 78;
+      const at = (sx, sy) => ({ x: OX + sx * S, y: OY + sy * S });
+      const tl = gsap.timeline({ paused: true });
+      tl.set("#md-stage", { scale: S, x: OX, y: OY }, 0);
+
+      // Whip in (matches the plugin scene's whip out).
+      tl.fromTo("#md-inner", { x: 520, opacity: 0, filter: "blur(16px)" }, { x: 0, opacity: 1, filter: "blur(0px)", duration: 0.35, ease: "power3.out" }, 0);
+      tl.fromTo("#md-playhead", { x: 0 }, { x: 1500, duration: 3.3, ease: "none" }, 0);
+
+      // The cursor clicks the real tabs; each click swaps the studio and lights its word.
+      const targets = [at(289, 136), at(613, 136), at(1384, 112), at(1914, 136)];
+      const clicks = [0.62, 1.38, 2.12, 2.86];
+      tl.fromTo("#md-cursor", { x: 1100, y: 1120, opacity: 0, scale: 1 }, { x: targets[0].x - 4, y: targets[0].y - 2, opacity: 1, duration: 0.42, ease: "power3.out", immediateRender: false }, 0.16);
+      clicks.forEach((c, i) => {
+        if (i > 0) tl.to("#md-cursor", { x: targets[i].x - 4, y: targets[i].y - 2, duration: 0.5, ease: "power2.inOut" }, c - 0.56);
+        tl.to("#md-cursor", { scale: 0.86, duration: 0.06, ease: "power2.in" }, c - 0.06);
+        tl.to("#md-cursor", { scale: 1, duration: 0.18, ease: "power3.out" }, c);
+        // Blur swap on one stage: the new studio state lands over the old one.
+        tl.fromTo("#md-i" + (i + 1), { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power2.out" }, c + 0.02);
+        if (i > 0) tl.to("#md-i" + i, { opacity: 0, duration: 0.01 }, c + 0.2);
+        tl.fromTo("#md-w" + (i + 1), { color: "#4d4945", x: 0 }, { color: "#f5a524", x: 18, duration: 0.2, ease: "expo.out" }, c + 0.02);
+        if (i > 0) tl.to("#md-w" + i, { color: "#f5f5f7", x: 0, duration: 0.2, ease: "power2.out" }, c + 0.02);
+      });
+
+      // Zoom through the model lens into the site's lens.
+      tl.to("#md-cursor", { opacity: 0, duration: 0.15 }, 3.2);
+      tl.to("#md-zoom", { scale: 7, filter: "blur(10px)", duration: 0.45, ease: "power3.in" }, 3.33);
+      tl.to("#md-zoom", { opacity: 0, duration: 0.1 }, 3.68);
+
+      window.__timelines["modes"] = tl;
+    })();
+  </script>
+</template>

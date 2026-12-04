@@ -1,0 +1,85 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Cifras";
+      src: url("assets/fonts/BarlowCondensed-SemiBold.ttf");
+      font-weight: 600;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #0d0c0b;
+      font-family: "Cifras", sans-serif;
+      font-weight: 600;
+    }
+    #e-cam {
+      position: absolute;
+      inset: 0;
+    }
+    #e-vid {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      object-fit: cover;
+    }
+    .cap {
+      position: absolute;
+      padding: 20px 34px 26px;
+      background: rgba(20, 18, 16, 0.92);
+      border: 1px solid #d8cfbf;
+      box-shadow: 0 0 0 1px #0d0c0b, 0 10px 30px rgba(0, 0, 0, 0.5);
+      color: #efe8dc;
+      white-space: nowrap;
+    }
+    .cap .k {
+      font-size: 30px;
+      letter-spacing: 0.14em;
+      color: #a59c8e;
+      text-transform: uppercase;
+    }
+    .cap .h {
+      font-size: 92px;
+      line-height: 1;
+      margin-top: 6px;
+    }
+    .cap .h b {
+      color: #ffd34a;
+      font-weight: 600;
+    }
+    .w {
+      display: inline-block;
+    }
+    #e-cap {
+      right: 70px;
+      bottom: 70px;
+    }
+  </style>
+  <div id="root" data-composition-id="empire" data-width="1920" data-height="1080">
+    <div id="e-cam">
+      <video id="e-vid" class="clip" data-start="0" data-duration="3.2" data-track-index="0" muted playsinline src="assets/colony.mp4"></video>
+    </div>
+    <div id="e-cap" class="cap">
+      <div class="k" id="e-k">Real match · 10 minutes sped up</div>
+      <div class="h"><span class="w">Build</span> <span class="w">your</span> <span class="w">ant</span> <span class="w"><b>empire.</b></span></div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      // arrives through the Play button: large and blurred, settles
+      tl.fromTo("#e-cam", { scale: 1.45, filter: "blur(14px)" }, { scale: 1, filter: "blur(0px)", duration: 0.75, ease: "expo.out", transformOrigin: "42% 58%" }, 0.05);
+      tl.fromTo("#e-cam", { x: 0 }, { x: -36, duration: 2.0, ease: "none" }, 0.8);
+      // caption: the panel opens, then the words sharpen in one by one
+      tl.fromTo("#e-cap", { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.45, ease: "expo.out" }, 0.45);
+      tl.fromTo("#e-cap .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, stagger: 0.07, ease: "power2.out" }, 0.55);
+      tl.fromTo("#e-k", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 0.9);
+      // whip out to the left
+      tl.to("#e-cap", { opacity: 0, filter: "blur(8px)", duration: 0.16, ease: "power2.in" }, 2.78);
+      tl.to("#e-cam", { x: -560, filter: "blur(22px)", duration: 0.26, ease: "power3.in" }, 2.94);
+      window.__timelines["empire"] = tl;
+    })();
+  </script>
+</template>

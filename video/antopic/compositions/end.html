@@ -1,0 +1,114 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Cifras";
+      src: url("assets/fonts/BarlowCondensed-SemiBold.ttf");
+      font-weight: 600;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      font-family: "Cifras", sans-serif;
+      font-weight: 600;
+    }
+    #n-stage {
+      position: absolute;
+      inset: 0;
+    }
+    #n-art {
+      position: absolute;
+      inset: 0;
+      background: url("assets/keyart.jpg") center 40% / cover no-repeat;
+    }
+    #n-shade {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(13, 12, 11, 0.94) 0%, rgba(13, 12, 11, 0.72) 24%, rgba(13, 12, 11, 0) 46%);
+    }
+    #n-title {
+      position: absolute;
+      left: 112px;
+      top: 318px;
+      color: #efe8dc;
+    }
+    #n-name {
+      font-size: 210px;
+      line-height: 1;
+      letter-spacing: 0.06em;
+      color: #fff;
+      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.6);
+    }
+    #n-hook {
+      margin-top: 22px;
+      font-size: 64px;
+      line-height: 1.05;
+    }
+    #n-hook b {
+      color: #ffd34a;
+      font-weight: 600;
+    }
+    #n-sub {
+      margin-top: 14px;
+      font-size: 38px;
+      color: #d8cfbf;
+      letter-spacing: 0.02em;
+    }
+    .n-w,
+    .n-l {
+      display: inline-block;
+    }
+    #n-panel {
+      position: absolute;
+      left: 34px;
+      top: 118px;
+      width: 397px;
+      height: 846px;
+    }
+    #n-panel img {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    #n-hit {
+      position: absolute;
+      left: 20px;
+      top: 151px;
+      width: 357px;
+      height: 98px;
+      background: #ffd34a;
+      opacity: 0;
+    }
+    #n-cursor {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 58px;
+      height: 82px;
+    }
+  </style>
+  <div id="root" data-composition-id="end" data-width="1920" data-height="1080">
+    <div id="n-stage">
+      <div id="n-art"></div>
+      <div id="n-shade"></div>
+      <div id="n-title">
+        <div id="n-name"><span class="n-l">A</span><span class="n-l">n</span><span class="n-l">t</span><span class="n-l">o</span><span class="n-l">p</span><span class="n-l">i</span><span class="n-l">c</span></div>
+        <div id="n-hook"><span class="n-w">The</span> <span class="n-w">ant</span> <span class="n-w">colony</span> <span class="n-w"><b>RTS.</b></span></div>
+        <div id="n-sub"><span class="n-w">Solo vs AI or 2–4 players.</span> <span class="n-w">Browser or desktop.</span></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      // the key art settles to exactly the film's first frame (scale 1)
+      tl.fromTo("#n-art", { scale: 1.1 }, { scale: 1, duration: 1.5, ease: "power2.out", transformOrigin: "60% 50%" }, 0);
+      tl.fromTo("#n-shade", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power1.out" }, 0.15);
+      // the name, letter by letter; then the hook word by word
+      tl.fromTo("#n-name .n-l", { opacity: 0, filter: "blur(10px)", y: 18 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.3, stagger: 0.07, ease: "expo.out" }, 0.3);
+      tl.fromTo("#n-hook .n-w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, stagger: 0.07, ease: "power2.out" }, 0.72);
+      tl.fromTo("#n-sub .n-w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, stagger: 0.1, ease: "power2.out" }, 0.95);
+      window.__timelines["end"] = tl;
+    })();
+  </script>
+</template>

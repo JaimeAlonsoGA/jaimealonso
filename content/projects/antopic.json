@@ -1,7 +1,7 @@
 {
   "id": "antopic",
   "title": "Antopic",
-  "summary": "Ant colony strategy game: you come in, decide, and leave. Play solo against the AI or with 2 to 4 people online or on your network, in the browser or in a desktop app that works offline. One deterministic Rust simulation, compiled to WebAssembly, runs on every machine, so only orders travel.",
+  "summary": "Real-time strategy game about ant colonies, online, in the browser or on desktop. Play solo against the AI or with 2 to 4 people. Build your ant empire, protect your queen and wipe out the other colonies, fight for the mycelium, take objectives, unlock new ants, earn achievements and plan epic strategies.",
   "kind": "App",
   "year": 2026,
   "status": "published",

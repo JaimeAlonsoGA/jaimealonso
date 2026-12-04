@@ -1,0 +1,178 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Montserrat Alternates";
+      src: url("assets/fonts/montserrat-alternates-500.woff2") format("woff2");
+      font-weight: 500;
+    }
+    @font-face {
+      font-family: "Inter Sona";
+      src: url("assets/fonts/inter-var.woff2") format("woff2");
+      font-weight: 100 900;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      font-family: "Inter Sona", sans-serif;
+    }
+    #en-all {
+      position: absolute;
+      inset: 0;
+    }
+
+    /* ---------- The lockup ---------- */
+    #en-card {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+    }
+    #en-mark {
+      position: absolute;
+      left: 330px;
+      top: 404px;
+      width: 268px;
+      height: 272px;
+    }
+    #en-name {
+      position: absolute;
+      left: 660px;
+      top: 372px;
+      font-size: 196px;
+      line-height: 210px;
+      font-weight: 800;
+      letter-spacing: -0.05em;
+      color: #f5f5f7;
+      white-space: nowrap;
+    }
+    #en-name span {
+      display: inline-block;
+    }
+    #en-line {
+      position: absolute;
+      left: 668px;
+      top: 596px;
+      font-size: 44px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: #a9a59c;
+      white-space: nowrap;
+    }
+    #en-line .url {
+      color: #f5a524;
+    }
+
+    /* ---------- Frame 0, rebuilt exactly as the plugin scene opens ---------- */
+    #en-prompt {
+      position: absolute;
+      inset: 0;
+    }
+    #en-stage {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 2200px;
+      height: 1400px;
+      transform-origin: 0 0;
+      filter: drop-shadow(0 40px 60px rgba(0, 0, 0, 0.55));
+    }
+    #en-clip {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      border-radius: 28px;
+    }
+    #en-clip img {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 2200px;
+      height: 1400px;
+    }
+    #en-prompt-cover {
+      position: absolute;
+      left: 200px;
+      top: 1226px;
+      width: 1300px;
+      height: 70px;
+      background: #dbdad5;
+    }
+    #en-typed {
+      position: absolute;
+      left: 208px;
+      top: 1236px;
+      height: 46px;
+      font-family: "Montserrat Alternates", sans-serif;
+      font-weight: 500;
+      font-size: 30px;
+      line-height: 46px;
+      color: #1d1d1f;
+      white-space: pre;
+    }
+    #en-caret {
+      display: inline-block;
+      width: 3px;
+      height: 38px;
+      margin-left: 2px;
+      vertical-align: -9px;
+      background: #1d1d1f;
+    }
+    #en-title {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 205px;
+      text-align: center;
+      font-size: 150px;
+      line-height: 180px;
+      font-weight: 800;
+      letter-spacing: -0.045em;
+      color: #f5f5f7;
+      white-space: nowrap;
+    }
+    #en-title span {
+      display: inline-block;
+    }
+  </style>
+  <div id="root" data-composition-id="end" data-width="1920" data-height="1080">
+    <div id="en-all" class="clip" data-start="0" data-duration="3.4" data-layout-allow-overflow data-layout-allow-overlap>
+      <div id="en-card">
+        <img id="en-mark" src="assets/sona-icon.png" alt="Sona" />
+        <div id="en-name"><span>S</span><span>o</span><span>n</span><span>a</span></div>
+        <div id="en-line">VST3 · AU · Desktop app · <span class="url">sona.audio</span></div>
+      </div>
+      <div id="en-prompt">
+        <div id="en-stage">
+          <div id="en-clip">
+            <img src="assets/studio-sfx.jpg" alt="Sona plugin prompt" />
+            <div id="en-prompt-cover"></div>
+            <div id="en-typed"><span id="en-caret"></span></div>
+          </div>
+        </div>
+        <div id="en-title"><span>Describe</span> <span>a</span> <span>sound.</span></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const cam = (s, fx, fy, cx, cy) => ({ scale: s, x: cx - fx * s, y: cy - fy * s });
+      const PROMPT_VIEW = cam(0.96, 1085, 1265, 960, 720);
+      const tl = gsap.timeline({ paused: true });
+      tl.set("#en-clip", { clipPath: "inset(1150px 170px 20px 140px round 44px)" }, 0);
+
+      // The mark lands, the name per letter, then formats and URL.
+      tl.fromTo("#en-mark", { opacity: 0, scale: 1.3, filter: "blur(16px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.35, ease: "power4.out" }, 0.05);
+      tl.fromTo("#en-name span", { opacity: 0.0, filter: "blur(8px)", x: -14 }, { opacity: 1, filter: "blur(0px)", x: 0, duration: 0.2, ease: "power3.out", stagger: 0.07 }, 0.25);
+      tl.fromTo("#en-line", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power2.out" }, 0.7);
+      tl.to(["#en-mark", "#en-name", "#en-line"], { opacity: 0, filter: "blur(10px)", duration: 0.22, ease: "power2.in", stagger: 0.03 }, 2.05);
+
+      // Back to frame 0: the prompt bar rises into place, the title blurs in word by word, then holds.
+      tl.fromTo("#en-stage", { ...PROMPT_VIEW, y: PROMPT_VIEW.y + 160, opacity: 0 }, { ...PROMPT_VIEW, opacity: 1, duration: 0.6, ease: "expo.out" }, 2.25);
+      tl.fromTo("#en-title span", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power2.out", stagger: 0.08 }, 2.5);
+
+      window.__timelines["end"] = tl;
+    })();
+  </script>
+</template>

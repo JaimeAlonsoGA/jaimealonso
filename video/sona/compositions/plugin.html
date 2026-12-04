@@ -1,0 +1,583 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Montserrat Alternates";
+      src: url("assets/fonts/montserrat-alternates-500.woff2") format("woff2");
+      font-weight: 500;
+    }
+    @font-face {
+      font-family: "Inter Sona";
+      src: url("assets/fonts/inter-var.woff2") format("woff2");
+      font-weight: 100 900;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      font-family: "Inter Sona", sans-serif;
+    }
+    #pl-all,
+    #pl-inner {
+      position: absolute;
+      inset: 0;
+    }
+
+    /* ---------- The real plugin (2200x1400 = 1100x700 CSS at 2x). The camera moves the stage. ---------- */
+    #pl-stage {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 2200px;
+      height: 1400px;
+      transform-origin: 0 0;
+      filter: drop-shadow(0 40px 60px rgba(0, 0, 0, 0.55));
+    }
+    #pl-clip {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      border-radius: 28px;
+    }
+    #pl-clip img {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 2200px;
+      height: 1400px;
+    }
+    .pl-steel {
+      position: absolute;
+      background: linear-gradient(90deg, #babcbd 0%, #c4c6c7 5.5%, #cdcfd0 11%, #dee0e1 22%, #e8e8e8 33%, #d8dadb 44%, #c3c5c6 55%, #d5d7d8 66%, #d8dadb 77%, #c6c8c9 88%, #bdbfc0 94.5%, #b3b5b6 100%);
+    }
+    #pl-head-cover {
+      left: 196px;
+      top: 258px;
+      width: 1816px;
+      height: 38px;
+    }
+    #pl-wave-cover {
+      left: 196px;
+      top: 296px;
+      width: 1816px;
+      height: 150px;
+    }
+    #pl-writehead {
+      position: absolute;
+      left: 196px;
+      top: 290px;
+      width: 6px;
+      height: 158px;
+      border-radius: 3px;
+      background: #f5a524;
+      box-shadow: 0 0 18px rgba(245, 165, 36, 0.7);
+      opacity: 0;
+    }
+    #pl-playhead {
+      position: absolute;
+      left: 204px;
+      top: 296px;
+      width: 4px;
+      height: 146px;
+      border-radius: 2px;
+      background: #e8590c;
+      opacity: 0;
+    }
+    #pl-ucs {
+      position: absolute;
+      left: 196px;
+      top: 260px;
+      width: 120px;
+      height: 34px;
+      border: 3px solid #f5a524;
+      border-radius: 7px;
+      background: rgba(245, 165, 36, 0.16);
+      opacity: 0;
+    }
+    #pl-prompt-cover {
+      position: absolute;
+      left: 200px;
+      top: 1226px;
+      width: 1300px;
+      height: 70px;
+      background: #dbdad5;
+    }
+    #pl-typed {
+      position: absolute;
+      left: 208px;
+      top: 1236px;
+      height: 46px;
+      font-family: "Montserrat Alternates", sans-serif;
+      font-weight: 500;
+      font-size: 30px;
+      line-height: 46px;
+      color: #1d1d1f;
+      white-space: pre;
+    }
+    #pl-text .ch {
+      display: none;
+    }
+    #pl-caret {
+      display: inline-block;
+      width: 3px;
+      height: 38px;
+      margin-left: 2px;
+      vertical-align: -9px;
+      background: #1d1d1f;
+    }
+    #pl-send {
+      position: absolute;
+      left: 1716px;
+      top: 1212px;
+      width: 104px;
+      height: 104px;
+      border-radius: 52px;
+      background: url("assets/studio-sfx.jpg") -1716px -1212px / 2200px 1400px no-repeat;
+    }
+
+    /* ---------- Kinetic type ---------- */
+    .pl-title {
+      position: absolute;
+      font-weight: 800;
+      letter-spacing: -0.045em;
+      color: #f5f5f7;
+      white-space: nowrap;
+    }
+    .pl-title span {
+      display: inline-block;
+    }
+    #pl-title1 {
+      left: 0;
+      right: 0;
+      top: 205px;
+      text-align: center;
+      font-size: 150px;
+      line-height: 180px;
+    }
+    #pl-title2 {
+      left: 86px;
+      top: 96px;
+      font-size: 132px;
+      line-height: 138px;
+    }
+    #pl-title2 .acc {
+      color: #f5a524;
+    }
+    #pl-tag {
+      position: absolute;
+      left: 530px;
+      top: 386px;
+      font-size: 46px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #f5f5f7;
+      white-space: nowrap;
+    }
+    #pl-tag span {
+      display: inline-block;
+    }
+    #pl-tag .acc {
+      color: #f5a524;
+    }
+
+    /* ---------- A DAW arrangement ---------- */
+    #pl-daw {
+      position: absolute;
+      left: 40px;
+      top: 600px;
+      width: 1840px;
+      height: 440px;
+      border-radius: 22px;
+      background: #121110;
+      border: 1.5px solid rgba(255, 255, 255, 0.09);
+      overflow: hidden;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+    }
+    #pl-bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 52px;
+      background: #1d1c1b;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      display: flex;
+      align-items: center;
+      gap: 34px;
+      padding-left: 28px;
+      font-size: 26px;
+      font-weight: 600;
+      color: #b9b5ad;
+      white-space: nowrap;
+    }
+    #pl-bar svg {
+      display: block;
+    }
+    #pl-bar b {
+      color: #f5f5f7;
+      font-weight: 700;
+    }
+    #pl-ruler {
+      position: absolute;
+      left: 280px;
+      right: 0;
+      top: 52px;
+      height: 34px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    #pl-ruler span {
+      position: absolute;
+      top: 1px;
+      font-size: 26px;
+      font-weight: 600;
+      color: #7d796f;
+    }
+    .pl-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 118px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .pl-head {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 280px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: #1b1a19;
+      border-right: 1px solid rgba(255, 255, 255, 0.07);
+      font-size: 30px;
+      font-weight: 650;
+      color: #e4e1da;
+    }
+    .pl-head i {
+      display: block;
+      width: 14px;
+      height: 14px;
+      border-radius: 7px;
+    }
+    .pl-meter {
+      position: absolute;
+      right: 22px;
+      top: 22px;
+      width: 12px;
+      height: 74px;
+      border-radius: 3px;
+      background: #2a2826;
+      overflow: hidden;
+    }
+    .pl-meter b {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 74px;
+      background: linear-gradient(0deg, #4caf6a 0%, #4caf6a 60%, #e5c14a 85%, #f5a524 100%);
+      transform-origin: 50% 100%;
+      transform: scaleY(0.04);
+    }
+    .pl-grid {
+      position: absolute;
+      left: 280px;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      background-image: linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+      background-size: 195px 100%;
+    }
+    .pl-region {
+      position: absolute;
+      top: 9px;
+      height: 100px;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .pl-region b {
+      position: absolute;
+      left: 12px;
+      top: 4px;
+      font-size: 28px;
+      font-weight: 650;
+      white-space: nowrap;
+    }
+    .pl-region svg {
+      position: absolute;
+      left: 0;
+      bottom: 4px;
+    }
+    #pl-r-drums {
+      left: 280px;
+      width: 1560px;
+      background: rgba(120, 160, 128, 0.16);
+      border: 1px solid rgba(120, 160, 128, 0.4);
+    }
+    #pl-r-drums b {
+      color: #a9cdb0;
+    }
+    #pl-r-bass {
+      left: 280px;
+      width: 1560px;
+      background: rgba(130, 142, 190, 0.16);
+      border: 1px solid rgba(130, 142, 190, 0.4);
+    }
+    #pl-r-bass b {
+      color: #b5bde0;
+    }
+    #pl-r-door {
+      left: 670px;
+      width: 682px;
+      background: rgba(245, 165, 36, 0.2);
+      border: 2px solid rgba(245, 165, 36, 0.85);
+      opacity: 0;
+    }
+    #pl-r-door b {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 26px;
+      color: #ffd38a;
+    }
+    #pl-dawhead {
+      position: absolute;
+      left: 280px;
+      top: 52px;
+      width: 3px;
+      height: 388px;
+      background: #f5f5f7;
+      box-shadow: 0 0 8px rgba(255, 255, 255, 0.4);
+    }
+
+    /* ---------- The drag ghost and the cursor ---------- */
+    #pl-ghost {
+      position: absolute;
+      left: 0;
+      top: 0;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      height: 76px;
+      padding: 0 30px 0 24px;
+      border-radius: 18px;
+      background: #1b1a19;
+      border: 2px solid rgba(245, 165, 36, 0.75);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      font-weight: 600;
+      color: #f5f5f7;
+      white-space: nowrap;
+      opacity: 0;
+    }
+    #pl-ghost .cat {
+      color: #f5a524;
+    }
+    #pl-ghost .ext {
+      color: #9b968c;
+    }
+    .pl-bars {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      height: 36px;
+    }
+    .pl-bars i {
+      display: block;
+      width: 5px;
+      border-radius: 3px;
+      background: #f5a524;
+    }
+    #pl-cursor {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 52px;
+      height: 74px;
+      opacity: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="plugin" data-width="1920" data-height="1080">
+    <div id="pl-all" class="clip" data-start="0" data-duration="9.4" data-layout-allow-overflow data-layout-allow-overlap>
+      <div id="pl-inner">
+        <div id="pl-daw">
+          <div id="pl-bar">
+            <svg width="26" height="28" viewBox="0 0 26 28"><path d="M3 2 L24 14 L3 26 Z" fill="#f5a524" /></svg>
+            <span><b>120</b> BPM</span><span>4/4</span><span><b>A</b> min</span>
+          </div>
+          <div id="pl-ruler" data-layout-ignore></div>
+          <div class="pl-track" style="top: 86px">
+            <div class="pl-head"><i style="background: #78a080"></i>Drums<div class="pl-meter"><b id="pl-m1"></b></div></div>
+            <div class="pl-grid"></div>
+            <div id="pl-r-drums" class="pl-region"><b>Drums_Break_120bpm.wav</b><svg id="pl-w-drums" width="1560" height="60"></svg></div>
+          </div>
+          <div class="pl-track" style="top: 204px">
+            <div class="pl-head"><i style="background: #828ebe"></i>Bass<div class="pl-meter"><b id="pl-m2"></b></div></div>
+            <div class="pl-grid"></div>
+            <div id="pl-r-bass" class="pl-region"><b>Bass_Groove_120bpm_Amin.wav</b><svg id="pl-w-bass" width="1560" height="60"></svg></div>
+          </div>
+          <div class="pl-track" style="top: 322px; border-bottom: 0">
+            <div class="pl-head"><i style="background: #f5a524"></i>Foley<div class="pl-meter"><b id="pl-m3"></b></div></div>
+            <div class="pl-grid"></div>
+            <div id="pl-r-door" class="pl-region"><b>DOORCreak_HeavyWoodenDoorCreaking_SONA</b><svg id="pl-w-door" width="682" height="56"></svg></div>
+          </div>
+          <div id="pl-dawhead"></div>
+        </div>
+
+        <div id="pl-stage">
+          <div id="pl-clip">
+            <img src="assets/studio-sfx.jpg" alt="Sona plugin, Sound Effects, ElevenLabs SFX" />
+            <div id="pl-head-cover" class="pl-steel"></div>
+            <div id="pl-wave-cover" class="pl-steel"></div>
+            <div id="pl-writehead"></div>
+            <div id="pl-playhead"></div>
+            <div id="pl-ucs"></div>
+            <div id="pl-prompt-cover"></div>
+            <div id="pl-typed"><span id="pl-text"></span><span id="pl-caret"></span></div>
+            <div id="pl-send"></div>
+          </div>
+        </div>
+
+        <div id="pl-title1" class="pl-title"><span>Describe</span> <span>a</span> <span>sound.</span></div>
+        <div id="pl-tag"><span>Named</span> <span>for</span> <span>your</span> <span>library:</span> <span class="acc">UCS</span></div>
+        <div id="pl-title2" class="pl-title"><span>Drop</span> <span>it</span> <span>in</span><br /><span>your</span> <span class="acc">DAW.</span></div>
+
+        <div id="pl-ghost">
+          <div class="pl-bars"><i style="height: 14px"></i><i style="height: 28px"></i><i style="height: 36px"></i><i style="height: 22px"></i><i style="height: 11px"></i></div>
+          <div><span class="cat">DOORCreak</span><span>_HeavyWoodenDoorCreaking_SONA</span><span class="ext">.wav</span></div>
+        </div>
+        <svg id="pl-cursor" viewBox="0 0 19 27" xmlns="http://www.w3.org/2000/svg">
+          <path d="M1.5 1.5 L1.5 21.5 L6.4 16.9 L9.6 24.6 L13.2 23.1 L10 15.6 L16.8 15.6 Z" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" />
+        </svg>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      // ---- static markup, built once and deterministically ----
+      const PROMPT = "Heavy wooden door creaking open slowly";
+      const textEl = document.getElementById("pl-text");
+      for (const c of PROMPT) {
+        const s = document.createElement("span");
+        s.className = "ch";
+        s.textContent = c;
+        textEl.appendChild(s);
+      }
+      const ruler = document.getElementById("pl-ruler");
+      for (let i = 0; i < 8; i++) {
+        const s = document.createElement("span");
+        s.style.left = 10 + i * 195 + "px";
+        s.textContent = String(i + 1);
+        ruler.appendChild(s);
+      }
+      function bars(id, width, color, shape) {
+        const svg = document.getElementById(id);
+        const n = Math.floor((width - 20) / 7);
+        let d = "";
+        for (let i = 0; i < n; i++) {
+          const t = i / n;
+          const wob = 0.55 + 0.45 * Math.abs(Math.sin(i * 1.7) * Math.cos(i * 0.37));
+          const h = Math.max(2, 52 * shape(t, i) * wob);
+          d += "M" + (10 + i * 7) + " " + (30 - h / 2) + "v" + h;
+        }
+        const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        p.setAttribute("d", d);
+        p.setAttribute("stroke", color);
+        p.setAttribute("stroke-width", "3.5");
+        p.setAttribute("stroke-linecap", "round");
+        svg.appendChild(p);
+      }
+      bars("pl-w-drums", 1560, "rgba(169,205,176,0.6)", (t, i) => (i % 14 === 0 ? 1 : i % 7 === 0 ? 0.8 : 0.25));
+      bars("pl-w-bass", 1560, "rgba(181,189,224,0.6)", (t) => 0.4 + 0.3 * Math.abs(Math.sin(t * 52)));
+      bars("pl-w-door", 682, "#f5a524", (t) => (t < 0.1 ? 0.06 : Math.min(1, 0.3 + Math.pow((t - 0.1) / 0.6, 2) * 0.7) * (t > 0.78 ? Math.max(0.12, 1 - (t - 0.78) * 3.6) : 1)));
+
+      // ---- camera ----
+      const cam = (s, fx, fy, cx, cy) => ({ scale: s, x: cx - fx * s, y: cy - fy * s });
+      const PROMPT_VIEW = cam(0.96, 1085, 1265, 960, 720);
+      const PLATE_VIEW = cam(0.92, 1100, 560, 960, 540);
+      const NAME_VIEW = cam(1.9, 430, 277, 960, 540);
+      const WIN_VIEW = { scale: 0.4, x: 990, y: 40 };
+      const CUT = "inset(1150px 170px 20px 140px round 44px)";
+      const OPEN = "inset(0px 0px 0px 0px round 28px)";
+
+      const tl = gsap.timeline({ paused: true });
+      tl.set("#pl-stage", PROMPT_VIEW, 0);
+      tl.set("#pl-clip", { clipPath: CUT }, 0);
+      tl.set("#pl-cursor", { x: 1760, y: 1120, opacity: 0 }, 0);
+
+      // ---- 0-1.8 The prompt is typed and sent (frame 0 = the loop's last frame) ----
+      const chars = gsap.utils.toArray("#pl-text .ch");
+      const T0 = 0.32, STEP = 0.028;
+      chars.forEach((c, i) => tl.set(c, { display: "inline" }, T0 + i * STEP));
+      const TEND = T0 + chars.length * STEP; // 1.38
+      tl.fromTo("#pl-cursor", { x: 1760, y: 1120, opacity: 0 }, { x: 1606, y: 712, opacity: 1, duration: 0.5, ease: "power3.out" }, 1.0);
+      const CLICK = 1.58;
+      tl.to("#pl-cursor", { scale: 0.88, duration: 0.06, ease: "power2.in" }, CLICK - 0.06);
+      tl.to("#pl-cursor", { scale: 1, duration: 0.18, ease: "power3.out" }, CLICK);
+      tl.to("#pl-send", { scale: 0.88, duration: 0.07, ease: "power2.in" }, CLICK - 0.07);
+      tl.to("#pl-send", { scale: 1, duration: 0.25, ease: "power3.out" }, CLICK);
+      tl.to("#pl-caret", { opacity: 0, duration: 0.01 }, CLICK);
+      tl.to("#pl-title1 span", { opacity: 0, filter: "blur(10px)", duration: 0.18, ease: "power2.in", stagger: 0.05 }, CLICK + 0.06);
+      tl.to("#pl-cursor", { x: 1900, y: 1000, opacity: 0, duration: 0.4, ease: "power2.in" }, CLICK + 0.2);
+
+      // ---- 1.8-4.8 The plugin opens around the prompt; the render arrives; auto-named ----
+      tl.fromTo("#pl-clip", { clipPath: CUT }, { clipPath: OPEN, duration: 0.7, ease: "power2.inOut", immediateRender: false }, 1.78);
+      tl.fromTo("#pl-stage", PROMPT_VIEW, { ...PLATE_VIEW, duration: 0.7, ease: "power2.inOut", immediateRender: false }, 1.78);
+      const W0 = 2.42, WD = 0.95;
+      tl.fromTo("#pl-wave-cover", { clipPath: "inset(0px 0px 0px 0px)" }, { clipPath: "inset(0px 0px 0px 1816px)", duration: WD, ease: "power1.inOut" }, W0);
+      tl.fromTo("#pl-writehead", { opacity: 0, x: 0 }, { opacity: 1, duration: 0.08 }, W0);
+      tl.to("#pl-writehead", { x: 1810, duration: WD, ease: "power1.inOut" }, W0);
+      tl.to("#pl-writehead", { opacity: 0, duration: 0.12 }, W0 + WD - 0.04);
+      // The file name types into the plate header (mono, 11.82 px a character at 2x).
+      tl.fromTo("#pl-head-cover", { clipPath: "inset(0px 0px 0px 0px)" }, { clipPath: "inset(0px 0px 0px 457px)", duration: 0.6, ease: "steps(38)" }, 2.62);
+      tl.to("#pl-head-cover", { opacity: 0, duration: 0.15 }, 3.3);
+      tl.fromTo("#pl-playhead", { opacity: 0, x: 0 }, { opacity: 1, duration: 0.08 }, W0 + WD);
+      tl.to("#pl-playhead", { x: 260, duration: 1.5, ease: "none" }, W0 + WD);
+      // Punch in on the name.
+      tl.to("#pl-stage", { ...NAME_VIEW, duration: 0.55, ease: "power2.inOut" }, 3.45);
+      tl.fromTo("#pl-ucs", { opacity: 0, scale: 1.25 }, { opacity: 1, scale: 1, duration: 0.3, ease: "expo.out" }, 3.9);
+      tl.fromTo("#pl-tag span", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, ease: "power2.out", stagger: 0.067 }, 3.95);
+      tl.to("#pl-tag span", { opacity: 0, filter: "blur(8px)", duration: 0.15, ease: "power2.in", stagger: 0.03 }, 5.2);
+      tl.to("#pl-ucs", { opacity: 0, duration: 0.2 }, 5.2);
+
+      // ---- 5.0-9.4 Pull back to a plugin window over a DAW; drag the file onto the Foley track ----
+      tl.to("#pl-stage", { ...WIN_VIEW, duration: 0.8, ease: "power2.inOut" }, 5.2);
+      tl.fromTo("#pl-daw", { opacity: 0, y: 140 }, { opacity: 1, y: 0, duration: 0.7, ease: "expo.out" }, 5.25);
+      tl.fromTo("#pl-title2 span", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.15, ease: "power2.out", stagger: 0.08 }, 5.6);
+      // Arrangement playing: the playhead crosses the 8 bars.
+      tl.fromTo("#pl-dawhead", { x: 0 }, { x: 1555, duration: 3.6, ease: "none" }, 5.6);
+
+      const GRAB = { x: 1386, y: 200 };
+      tl.fromTo("#pl-cursor", { x: 1700, y: 560, opacity: 0, scale: 1 }, { x: GRAB.x, y: GRAB.y, opacity: 1, duration: 0.45, ease: "power3.out", immediateRender: false }, 5.75);
+      tl.to("#pl-cursor", { scale: 0.88, duration: 0.06 }, 6.22);
+      tl.fromTo("#pl-ghost", { opacity: 0, x: GRAB.x - 260, y: GRAB.y - 30, scale: 0.7, transformOrigin: "260px 30px" }, { opacity: 1, scale: 1, duration: 0.25, ease: "expo.out", immediateRender: false }, 6.28);
+      const DROP = { x: 970, y: 973 };
+      tl.to("#pl-cursor", { x: DROP.x, y: DROP.y, duration: 0.8, ease: "power2.inOut" }, 6.42);
+      tl.to("#pl-ghost", { x: DROP.x - 260, y: DROP.y - 30, duration: 0.8, ease: "power2.inOut" }, 6.42);
+      const DROPT = 7.22;
+      tl.to("#pl-cursor", { scale: 1, duration: 0.15 }, DROPT);
+      tl.to("#pl-ghost", { opacity: 0, scale: 0.92, duration: 0.15, ease: "power1.in" }, DROPT);
+      tl.fromTo("#pl-r-door", { opacity: 0, scaleX: 0.96, transformOrigin: "0% 50%" }, { opacity: 1, scaleX: 1, duration: 0.25, ease: "expo.out", immediateRender: false }, DROPT);
+      tl.to("#pl-cursor", { x: DROP.x + 220, y: DROP.y + 120, opacity: 0, duration: 0.45, ease: "power2.in" }, DROPT + 0.25);
+
+      // Track meters (seeded, deterministic).
+      let seed = 7;
+      const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+      function meter(id, from, to, lo, hi) {
+        for (let t = from; t < to; t += 0.1) tl.to(id, { scaleY: lo + (hi - lo) * rnd(), duration: 0.1, ease: "power1.out" }, t);
+        tl.to(id, { scaleY: 0.04, duration: 0.2 }, to);
+      }
+      meter("#pl-m1", 5.6, 9.2, 0.35, 0.85);
+      meter("#pl-m2", 5.6, 9.2, 0.45, 0.7);
+      // The door region spans 670-1255 px of the panel: the playhead (280 + 432 px/s from 5.6) reaches it at ~6.5, leaves at ~7.88;
+      // it is dropped at 7.22, so it plays from the drop to its end.
+      meter("#pl-m3", DROPT + 0.05, 8.1, 0.5, 1.0);
+
+      // Whip out to the modes.
+      tl.to("#pl-inner", { x: -520, opacity: 0, filter: "blur(16px)", duration: 0.3, ease: "power3.in" }, 9.08);
+
+      window.__timelines["plugin"] = tl;
+    })();
+  </script>
+</template>

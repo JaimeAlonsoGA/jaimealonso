@@ -1,0 +1,130 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Cifras";
+      src: url("assets/fonts/BarlowCondensed-SemiBold.ttf");
+      font-weight: 600;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      font-family: "Cifras", sans-serif;
+      font-weight: 600;
+    }
+    #m-stage {
+      position: absolute;
+      inset: 0;
+    }
+    #m-art {
+      position: absolute;
+      inset: 0;
+      background: url("assets/keyart.jpg") center 40% / cover no-repeat;
+    }
+    #m-shade {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(13, 12, 11, 0.94) 0%, rgba(13, 12, 11, 0.72) 24%, rgba(13, 12, 11, 0) 46%);
+    }
+    #m-title {
+      position: absolute;
+      left: 112px;
+      top: 318px;
+      color: #efe8dc;
+    }
+    #m-name {
+      font-size: 210px;
+      line-height: 1;
+      letter-spacing: 0.06em;
+      color: #fff;
+      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.6);
+    }
+    #m-hook {
+      margin-top: 22px;
+      font-size: 64px;
+      line-height: 1.05;
+    }
+    #m-hook b {
+      color: #ffd34a;
+      font-weight: 600;
+    }
+    #m-sub {
+      margin-top: 14px;
+      font-size: 38px;
+      color: #d8cfbf;
+      letter-spacing: 0.02em;
+    }
+    .m-w,
+    .m-l {
+      display: inline-block;
+    }
+    #m-panel {
+      position: absolute;
+      left: 34px;
+      top: 118px;
+      width: 397px;
+      height: 846px;
+    }
+    #m-panel img {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    #m-hit {
+      position: absolute;
+      left: 20px;
+      top: 151px;
+      width: 357px;
+      height: 98px;
+      background: #ffd34a;
+      opacity: 0;
+    }
+    #m-cursor {
+      position: absolute;
+      opacity: 0;
+      left: 0;
+      top: 0;
+      width: 58px;
+      height: 82px;
+    }
+  </style>
+  <div id="root" data-composition-id="menu" data-width="1920" data-height="1080">
+    <div id="m-stage">
+      <div id="m-art"></div>
+      <div id="m-shade"></div>
+      <div id="m-title">
+        <div id="m-name"><span class="m-l">A</span><span class="m-l">n</span><span class="m-l">t</span><span class="m-l">o</span><span class="m-l">p</span><span class="m-l">i</span><span class="m-l">c</span></div>
+        <div id="m-hook"><span class="m-w">The</span> <span class="m-w">ant</span> <span class="m-w">colony</span> <span class="m-w"><b>RTS.</b></span></div>
+        <div id="m-sub"><span class="m-w">Solo vs AI or 2–4 players.</span> <span class="m-w">Browser or desktop.</span></div>
+      </div>
+      <div id="m-panel">
+        <img src="assets/menu-panel.png" alt="" />
+        <div id="m-hit"></div>
+      </div>
+      <svg id="m-cursor" viewBox="0 0 29 41">
+        <path d="M2 2 L2 33 L9.5 26 L14.5 38 L20 35.5 L15 24 L25 24 Z" fill="#fff" stroke="#0d0c0b" stroke-width="2.4" stroke-linejoin="round" />
+      </svg>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      // frame 0 = the film's last frame: art at rest, title and hook landed
+      tl.fromTo("#m-art", { scale: 1 }, { scale: 1.035, duration: 1.85, ease: "power1.inOut", transformOrigin: "60% 50%" }, 0);
+      // the title leaves word by word (blur out) to make room for the real menu
+      tl.fromTo("#m-name", { opacity: 1, filter: "blur(0px)" }, { opacity: 0, filter: "blur(10px)", duration: 0.2, ease: "power2.in" }, 0.62);
+      tl.fromTo("#m-hook .m-w, #m-sub .m-w", { opacity: 1, filter: "blur(0px)" }, { opacity: 0, filter: "blur(8px)", duration: 0.16, stagger: 0.03, ease: "power2.in" }, 0.68);
+      // the real main menu (antopic.pages.dev) slides in
+      tl.fromTo("#m-panel", { x: -470, filter: "blur(10px)" }, { x: 0, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, 0.86);
+      // the cursor comes in from off-screen and clicks Play
+      tl.fromTo("#m-cursor", { opacity: 0 }, { opacity: 1, duration: 0.01 }, 1.08);
+      tl.fromTo("#m-cursor", { x: 1180, y: 900 }, { x: 236, y: 312, duration: 0.5, ease: "power3.out" }, 1.08);
+      tl.fromTo("#m-cursor", { scale: 1 }, { scale: 0.82, duration: 0.07, ease: "power2.in", yoyo: true, repeat: 1, transformOrigin: "0 0" }, 1.6);
+      tl.fromTo("#m-hit", { opacity: 0 }, { opacity: 0.38, duration: 0.07, yoyo: true, repeat: 1 }, 1.6);
+      // zoom through the Play button into the match
+      tl.fromTo("#m-stage", { scale: 1, filter: "blur(0px)" }, { scale: 9, filter: "blur(16px)", duration: 0.48, ease: "power3.in", transformOrigin: "232px 318px" }, 1.78);
+      tl.fromTo("#m-stage", { opacity: 1 }, { opacity: 0, duration: 0.16, ease: "power1.in" }, 2.1);
+      window.__timelines["menu"] = tl;
+    })();
+  </script>
+</template>

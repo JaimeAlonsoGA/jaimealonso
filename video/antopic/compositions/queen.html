@@ -1,0 +1,116 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Cifras";
+      src: url("assets/fonts/BarlowCondensed-SemiBold.ttf");
+      font-weight: 600;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #0d0c0b;
+      font-family: "Cifras", sans-serif;
+      font-weight: 600;
+    }
+    #q-cam {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+    }
+    #q-vid {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+    }
+    #q-ring {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 640px;
+      height: 132px;
+      border: 4px solid #ffd34a;
+      box-shadow: 0 0 0 3px #0d0c0b;
+      opacity: 0;
+    }
+    #q-dip {
+      position: absolute;
+      inset: 0;
+      background: #0d0c0b;
+      opacity: 0;
+    }
+    .cap {
+      position: absolute;
+      padding: 20px 34px 26px;
+      background: rgba(20, 18, 16, 0.92);
+      border: 1px solid #d8cfbf;
+      box-shadow: 0 0 0 1px #0d0c0b, 0 10px 30px rgba(0, 0, 0, 0.5);
+      color: #efe8dc;
+      white-space: nowrap;
+    }
+    .cap .k {
+      font-size: 30px;
+      letter-spacing: 0.14em;
+      color: #a59c8e;
+      text-transform: uppercase;
+    }
+    .cap .h {
+      font-size: 92px;
+      line-height: 1;
+      margin-top: 6px;
+    }
+    .cap .h b {
+      color: #ffd34a;
+      font-weight: 600;
+    }
+    .w {
+      display: inline-block;
+    }
+    #q-cap1 {
+      left: 64px;
+      top: 64px;
+    }
+    #q-cap2 {
+      left: 64px;
+      top: 250px;
+    }
+  </style>
+  <div id="root" data-composition-id="queen" data-width="1920" data-height="1080">
+    <div id="q-cam">
+      <video id="q-vid" class="clip" data-start="0" data-duration="2.7" data-track-index="0" muted playsinline src="assets/queen.mp4"></video>
+    </div>
+    <div id="q-ring"></div>
+    <div id="q-cap1" class="cap">
+            <div class="h"><span class="w">Protect</span> <span class="w">your</span> <span class="w"><b>queen.</b></span></div>
+    </div>
+    <div id="q-cap2" class="cap">
+            <div class="h"><span class="w">Take</span> <span class="w"><b>objectives.</b></span></div>
+    </div>
+    <div id="q-dip"></div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      // camera: x, y, scale with origin 0 0 (screen = x + s * p)
+      tl.fromTo("#q-cam", { x: 560, y: 0, scale: 1, filter: "blur(22px)", transformOrigin: "0 0" }, { x: 0, y: 0, scale: 1, filter: "blur(0px)", duration: 0.3, ease: "power3.out" }, 0);
+      // punch in on the crowned nest (crown at 960,297 in the real HUD frame)
+      tl.to("#q-cam", { x: -528, y: -242, scale: 1.55, duration: 0.5, ease: "power2.inOut" }, 0.32);
+      tl.fromTo("#q-cap1", { opacity: 0, y: -24 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 0.5);
+      tl.fromTo("#q-cap1 .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, stagger: 0.08, ease: "power2.out" }, 0.58);
+      tl.to("#q-cap1", { opacity: 0, filter: "blur(8px)", duration: 0.15, ease: "power2.in" }, 1.42);
+      // travel to the objective box (14,13 to 283,62 in the HUD) at 2.3x
+      tl.to("#q-cam", { x: 38, y: 60, scale: 2.3, duration: 0.42, ease: "power2.inOut" }, 1.4);
+      tl.fromTo("#q-ring", { opacity: 0, x: 52, y: 70, scale: 1.25, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.22, ease: "expo.out" }, 1.8);
+      tl.fromTo("#q-cap2", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.35, ease: "expo.out" }, 1.78);
+      tl.fromTo("#q-cap2 .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, stagger: 0.08, ease: "power2.out" }, 1.84);
+      // dip cut into the battle
+      tl.to("#q-cam", { scale: 2.6, x: -40, y: 20, duration: 0.2, ease: "power2.in" }, 2.5);
+      tl.fromTo("#q-dip", { opacity: 0 }, { opacity: 0.5, duration: 0.1 }, 2.6);
+      window.__timelines["queen"] = tl;
+    })();
+  </script>
+</template>

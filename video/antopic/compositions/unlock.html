@@ -1,0 +1,109 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Cifras";
+      src: url("assets/fonts/BarlowCondensed-SemiBold.ttf");
+      font-weight: 600;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #0d0c0b;
+      font-family: "Cifras", sans-serif;
+      font-weight: 600;
+      color: #efe8dc;
+    }
+    #u-cat {
+      position: absolute;
+      left: 560px;
+      top: 0;
+      width: 1660px;
+      height: 1080px;
+    }
+    #u-vid {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1660px;
+      height: 1080px;
+    }
+    #u-edge {
+      position: absolute;
+      left: 556px;
+      top: 0;
+      width: 4px;
+      height: 1080px;
+      background: #d8cfbf;
+    }
+    #u-text {
+      position: absolute;
+      left: 70px;
+      top: 150px;
+      width: 460px;
+    }
+    #u-k {
+      font-size: 30px;
+      letter-spacing: 0.14em;
+      color: #a59c8e;
+      text-transform: uppercase;
+    }
+    #u-h {
+      font-size: 118px;
+      line-height: 0.98;
+      margin-top: 10px;
+    }
+    #u-h b {
+      color: #ffd34a;
+      font-weight: 600;
+    }
+    .w {
+      display: inline-block;
+    }
+    #u-ach {
+      position: absolute;
+      left: 70px;
+      top: 640px;
+    }
+    #u-toast {
+      width: 462px;
+      height: 110px;
+      display: block;
+      border: 1px solid #5d554b;
+    }
+    #u-h2 {
+      margin-top: 22px;
+      font-size: 62px;
+      line-height: 1;
+    }
+  </style>
+  <div id="root" data-composition-id="unlock" data-width="1920" data-height="1080">
+    <div id="u-cat">
+      <video id="u-vid" class="clip" data-start="0" data-duration="2.1" data-track-index="0" muted playsinline src="assets/catalog.mp4"></video>
+    </div>
+    <div id="u-edge"></div>
+    <div id="u-text">
+      <div id="u-k">Castes, creatures, buildings</div>
+      <div id="u-h"><span class="w">Unlock</span><br /><span class="w">new</span> <span class="w"><b>ants.</b></span></div>
+    </div>
+    <div id="u-ach">
+      <img id="u-toast" src="assets/toast.png" alt="" />
+      <div id="u-h2"><span class="w">Earn</span> <span class="w">achievements.</span></div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      // the game's own catalog slides in while it scrolls through the castes
+      tl.fromTo("#u-cat", { x: 260, filter: "blur(12px)", opacity: 0.35 }, { x: 0, filter: "blur(0px)", opacity: 1, duration: 0.4, ease: "expo.out" }, 0);
+      tl.fromTo("#u-edge", { scaleY: 0, transformOrigin: "50% 0%" }, { scaleY: 1, duration: 0.4, ease: "expo.out" }, 0.05);
+      tl.fromTo("#u-k", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 0.15);
+      tl.fromTo("#u-h .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, stagger: 0.08, ease: "power2.out" }, 0.2);
+      // a real achievement toast from a match
+      tl.fromTo("#u-toast", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.35, ease: "expo.out" }, 0.95);
+      tl.fromTo("#u-h2 .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, stagger: 0.08, ease: "power2.out" }, 1.08);
+      tl.to("#u-text, #u-ach, #u-cat, #u-edge", { opacity: 0.35, filter: "blur(10px)", duration: 0.16, ease: "power2.in" }, 1.94);
+      window.__timelines["unlock"] = tl;
+    })();
+  </script>
+</template>
